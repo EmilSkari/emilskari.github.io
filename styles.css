@@ -948,3 +948,91 @@ button:focus-visible { outline: 2px solid var(--sky); outline-offset: 3px; }
 /* Tjenester-siden: visualiseringene ser tegnet ut */
 .tile-illo svg :not(text) { filter: url(#sketch); }
 .tile-illo svg text { font-family: "Caveat", cursive; font-size: 15px !important; font-weight: 600 !important; letter-spacing: 0 !important; }
+
+/* artikkelsider */
+.post-meta { display: block; margin-bottom: 16px; font-size: 15px; font-weight: 500; color: var(--grey); }
+.post-hero h1 { font-size: 52px; }
+.post { padding: 96px 0 72px; }
+.post .wrap { display: grid; grid-template-columns: minmax(0, 720px) 320px; justify-content: space-between; gap: 96px; align-items: start; }
+.post-body { font-size: 18px; line-height: 1.7; color: var(--ink); }
+.post-body > p:first-of-type { font-size: 21px; line-height: 1.6; color: var(--navy); }
+.post-body h2 { margin: 56px 0 16px; font-size: 30px; line-height: 1.2; letter-spacing: -0.02em; font-weight: 500; color: var(--navy); }
+.post-body p { margin: 0 0 20px; }
+.post-body ul { margin: 0 0 24px; padding-left: 22px; }
+.post-body li { margin-bottom: 8px; }
+.post-body li::marker { color: var(--blue); }
+.post-aside { position: sticky; top: 120px; padding: 32px; background: var(--tint); border-radius: 4px; }
+.post-aside .label { margin-bottom: 12px; }
+.post-aside p { margin: 0 0 24px; line-height: 1.6; color: var(--grey); }
+.post-aside .btn { width: 100%; justify-content: center; background: var(--navy); color: #fff; padding: 15px 28px; }
+.post-aside .btn:hover { background: var(--blue); }
+.articles.two { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 900px) {
+  .post .wrap { grid-template-columns: 1fr; gap: 56px; }
+  .post-aside { position: static; }
+  .post-hero h1 { font-size: 40px; }
+}
+@media (max-width: 760px) { .articles.two { grid-template-columns: 1fr; } }
+/* artikkelsider: midtstilt hero med graf i bakgrunnen */
+.post-hero { --chart-h: clamp(170px, 23vw, 330px); background-color: #fff; background-image: linear-gradient(to right, rgba(14,39,79,.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(14,39,79,.045) 1px, transparent 1px); background-size: 120px 120px; background-position: center top; }
+.post-hero .hero-body { grid-template-columns: 1fr; justify-items: center; text-align: center; min-height: 86vh; min-height: 86svh; align-content: center; padding-top: clamp(190px, 24vh, 270px); padding-bottom: calc(var(--chart-h) + 20px); }
+.post-hero .hero-main { position: relative; max-width: 940px; }
+.post-hero h1 { font-size: clamp(38px, 4.4vw, 64px); }
+.post-hero .hero-main p { max-width: 640px; margin-left: auto; margin-right: auto; }
+.post-hero .hero-actions { justify-content: center; }
+.post-bg { position: absolute; left: 0; right: 0; bottom: 0; height: var(--chart-h); pointer-events: none; }
+.post-bg svg { width: 100%; height: 100%; display: block; }
+.post-bg::after { content: ""; position: absolute; inset: auto 0 0 0; height: 48px; background: linear-gradient(to bottom, rgba(255,255,255,0), #fff); }
+.bg-draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: bg-draw 2.4s cubic-bezier(.45,.05,.25,1) .3s forwards; }
+.bg-late { animation-delay: 1.6s; animation-duration: 1.6s; }
+.bg-fade { opacity: 0; animation: bg-fade 1.2s ease 1.4s forwards; }
+.bg-pop { opacity: 0; animation: bg-fade .6s ease 1.8s forwards; }
+.bg-bars rect { transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(0); animation: bg-rise .9s cubic-bezier(.2,.7,.2,1) forwards; animation-delay: calc(var(--i) * 45ms); }
+@keyframes bg-draw { to { stroke-dashoffset: 0; } }
+@keyframes bg-fade { to { opacity: 1; } }
+@keyframes bg-rise { to { transform: scaleY(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .bg-draw, .bg-fade, .bg-pop, .bg-bars rect { animation: none; opacity: 1; stroke-dashoffset: 0; transform: none; }
+}
+@media (max-width: 900px) {
+  .post-hero .hero-body { min-height: 0; padding-top: 136px; padding-bottom: calc(var(--chart-h) + 40px); }
+}
+.post-body > .crumb { display: flex; width: fit-content; margin-bottom: 32px; }
+/* om oss: bare rutenettet, ingen graf */
+.about-hero.post-hero { --chart-h: 72px; }
+/* personvern: kort toppfelt med rutenett, én tekstkolonne */
+.privacy-hero.post-hero { --chart-h: 40px; }
+.privacy-hero.post-hero .hero-body { min-height: 0; padding-top: 200px; }
+.post.privacy { padding-top: 72px; }
+.post.privacy .wrap { grid-template-columns: minmax(0, 720px); justify-content: center; }
+.post-body a { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
+
+/* plassholdere: viser kunden hvor tekst kan stå, tydelig merket som ikke ferdig */
+.ph-tag { display: inline-block; margin: 0 0 14px; padding: 3px 10px; border: 1px dashed currentColor; border-radius: 999px; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #85704F; }
+.label + .ph-tag { display: table; }
+.ph-text { color: #9aa3b2 !important; }
+.article.plain.ph { background: transparent; border: 1.5px dashed #c9d1dd; box-shadow: none; }
+.article.plain.ph h3 { color: #8792a5; }
+.article.plain.ph p { color: #9aa3b2; }
+.fit .ph-tag { color: #C8B49A; }
+.fit .ph-text { color: rgba(255,255,255,.45) !important; }
+.fit-list li.ph-li span { color: rgba(255,255,255,.5); font-style: italic; }
+.article.plain.ph .article-body { padding: 28px 28px 30px; }
+.fit.single .wrap { grid-template-columns: 1fr; }
+.intro > .ph-tag, .fit .ph-tag { display: table; }
+/* tjenestesider: større plassholderseksjon */
+.fit.single { padding: 168px 0; }
+.fit.single .h2 { font-size: 56px; }
+.fit.single .lead { font-size: 21px; margin-top: 24px; max-width: 640px; }
+@media (max-width: 900px) { .fit.single { padding: 112px 0; } .fit.single .h2 { font-size: 40px; } }
+.area.detail .intro .h2 { font-size: 56px; }
+@media (max-width: 900px) { .area.detail .intro .h2 { font-size: 40px; } }
+.adv-cols.one { grid-template-columns: minmax(0, 1fr); max-width: 560px; }
+.advisers .matrix-head > .ph-tag { display: table; }
+/* profilvindu: siden bak skal ikke kunne scrolles */
+html.dlg-lock, html:has(dialog.profile[open]) { overflow: hidden; scrollbar-gutter: stable; }
+html.dlg-lock body { overflow: hidden; }
+dialog.profile { overscroll-behavior: contain; }
+/* «Neste profil» deler klassenavn med kontaktseksjonen .next: nullstill den arven */
+.pf-nav button.next { position: static; overflow: visible; padding: 0; border: 0; background: none; }
+.pf-nav button.next::before { content: none; }
