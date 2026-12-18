@@ -1036,3 +1036,42 @@ dialog.profile { overscroll-behavior: contain; }
 /* «Neste profil» deler klassenavn med kontaktseksjonen .next: nullstill den arven */
 .pf-nav button.next { position: static; overflow: visible; padding: 0; border: 0; background: none; }
 .pf-nav button.next::before { content: none; }
+
+/* mobil: hamburgermeny (bygges av menu.js) */
+.menu-toggle, .mnav { display: none; }
+@media (max-width: 760px) {
+  .js .nav-links .nav-drop { display: none; }
+  .js .menu-toggle {
+    display: inline-flex; flex-direction: column; justify-content: center; align-items: center; gap: 7px;
+    width: 44px; height: 44px; margin: 0 -10px 0 6px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer;
+  }
+  .menu-toggle span { display: block; width: 22px; height: 1.5px; background: currentColor; transition: transform .3s; }
+  .menu-open .menu-toggle span:first-child { transform: translateY(4.25px) rotate(45deg); }
+  .menu-open .menu-toggle span:last-child { transform: translateY(-4.25px) rotate(-45deg); }
+  .nav { gap: 12px; }
+  .nav > a:first-child { margin-right: auto; }
+  .js .mnav:not([hidden]) {
+    display: block; position: fixed; inset: 0; z-index: 49; overflow-y: auto; overscroll-behavior: contain;
+    padding: 112px var(--pad) 40px; background: #fff; color: var(--navy);
+    animation: mnav-in .25s ease-out;
+  }
+  @keyframes mnav-in { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+  .menu-open, .menu-open body { overflow: hidden; }
+  .menu-open .bar, .menu-open .bar.scrolled { background: #fff; color: var(--navy); border-bottom-color: var(--hair); }
+  .menu-open .bar.scrolled .logo { filter: none; }
+  .menu-open .bar .nav-cta { visibility: hidden; }
+  .mnav-h { margin: 0 0 6px; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--grey); }
+  .mnav-list { display: flex; flex-direction: column; border-top: 1px solid var(--hair); }
+  .mnav-list a { padding: 16px 0; border-bottom: 1px solid var(--hair); font-size: 20px; font-weight: 500; }
+  .mnav-list a[aria-current="page"] { color: var(--blue); }
+  .mnav-main { margin-top: 28px; }
+  .mnav-cta { display: flex; justify-content: center; margin-top: 32px; }
+  .mnav-foot { display: flex; flex-direction: column; gap: 10px; margin: 28px 0 0; font-size: 15px; color: var(--grey); }
+}
+@media (max-width: 380px) {
+  .js .nav-cta { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .mnav:not([hidden]) { animation: none; }
+  .menu-toggle span { transition: none; }
+}
