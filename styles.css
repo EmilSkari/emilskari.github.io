@@ -1075,3 +1075,31 @@ dialog.profile { overscroll-behavior: contain; }
   .js .mnav:not([hidden]) { animation: none; }
   .menu-toggle span { transition: none; }
 }
+
+/* ---- mobil ---- */
+/* rådgiverkort: ingen tekst oppå bildene på berøringsskjerm; «Se profil» under navnet */
+@media (hover: none), (max-width: 760px) {
+  .people .person .photo { display: block; position: relative; height: auto; aspect-ratio: 4 / 5; }
+  .people .person .photo img { width: 100%; height: 100%; transform: none; }
+  .people .person .info { display: none; }
+  .people .person .pmeta { margin-top: 12px; }
+  .people .person .pmeta::after { content: "Se profil \2192"; display: block; margin-top: 4px; font-size: 14px; font-weight: 500; color: var(--blue); }
+  .team .people .person .pmeta::after { color: var(--sky); }
+}
+@media (max-width: 760px) {
+  .people { gap: 28px 16px; margin-top: 36px; }
+  .pname { font-size: 16px; }
+  /* kompetansetabellen får plass uten sidescroll */
+  .matrix-wrap { margin-right: 0; overflow: visible; }
+  .mx { min-width: 0; }
+  .mx .mx-area, .mx tbody th { position: static; width: 41%; padding-left: 12px; }
+  .mx .mx-area { font-size: 10px; letter-spacing: .04em; }
+  .mx thead th { padding: 16px 2px 12px; }
+  .mx tbody th { padding: 12px 6px 12px 12px; font-size: 13px; line-height: 1.35; hyphens: auto; }
+  .mx-person { gap: 6px; font-size: 11px; }
+  .mx-person img { width: 30px; height: 30px; }
+  .mx-legend { gap: 8px 20px; font-size: 13px; }
+  /* toppfeltgrafene vises i full bredde i stedet for et utsnitt av midten */
+  .post-hero { --chart-h: 23.6vw; }
+  .post-bg svg * { vector-effect: non-scaling-stroke; }
+}
