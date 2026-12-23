@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js');</script>
-<link rel="stylesheet" href="styles.css?v=93">
+<link rel="stylesheet" href="styles.css?v=94">
 </head>
 <body>
 
@@ -317,7 +317,7 @@
   </div>
 </section>
 
-<dialog class="profile" id="profile" aria-labelledby="pf-name">
+<dialog class="profile" id="profile" tabindex="-1" aria-labelledby="pf-name">
   <div class="pf">
     <div class="pf-body">
       <button class="pf-close" type="button" aria-label="Lukk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
@@ -421,7 +421,7 @@
   cards.forEach(function (c, i) {
     c.addEventListener('click', function () {
       if (c.dataset.page) { location.href = c.dataset.page; return; }
-      show(i); lock(true); dlg.showModal();
+      show(i); lock(true); dlg.showModal(); dlg.focus();
     });
   });
   dlg.querySelector('.prev').addEventListener('click', function () { show(cur - 1); });
@@ -439,7 +439,7 @@
     b.addEventListener('click', function () {
       var c = cards[+b.dataset.open];
       if (c.dataset.page) { location.href = c.dataset.page; return; }
-      show(+b.dataset.open); lock(true); dlg.showModal(); opener = b;
+      show(+b.dataset.open); lock(true); dlg.showModal(); dlg.focus(); opener = b;
     });
   });
   // om-oss.html#frode opens Frode's profile, so the front page can link straight to a person
@@ -449,7 +449,7 @@
     if (i < 0) return;
     document.getElementById('team').scrollIntoView();
     show(i);
-    if (!dlg.open) { lock(true); dlg.showModal(); }
+    if (!dlg.open) { lock(true); dlg.showModal(); dlg.focus(); }
   }
   fromHash();
   window.addEventListener('hashchange', fromHash);

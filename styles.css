@@ -1033,6 +1033,8 @@ button:focus-visible { outline: 2px solid var(--sky); outline-offset: 3px; }
 html.dlg-lock, html:has(dialog.profile[open]) { overflow: hidden; scrollbar-gutter: stable; }
 html.dlg-lock body { overflow: hidden; }
 dialog.profile { overscroll-behavior: contain; }
+/* vinduet selv får fokus ved åpning, så lukkeknappen ikke får fokusring før man bruker Tab */
+dialog.profile:focus { outline: none; }
 /* «Neste profil» deler klassenavn med kontaktseksjonen .next: nullstill den arven */
 .pf-nav button.next { position: static; overflow: visible; padding: 0; border: 0; background: none; }
 .pf-nav button.next::before { content: none; }
